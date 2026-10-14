@@ -17,7 +17,7 @@ git at 7d32447 (`git show 7d32447:v2/_src/build.py`) for when e-commerce returns
 import html, json, pathlib, re, shutil
 from html.parser import HTMLParser
 
-VER = "v16"
+VER = "v17"
 # The one go-live switch. False = preview: noindex on every page, the preview ribbon, "(v2 preview)" titles.
 # Set True at cutover sheet step 4 (after the netlify.app checks, before the DNS change), rebuild, commit, push: indexable pages with canonical URLs on www.lowellherbco.com.
 LIVE = True
@@ -602,6 +602,36 @@ def page_gone(code, h1, text):
     (OUT / f"{code}.html").write_text(absolutize(out))
 
 
+# ---------------------------------------------------------------- budtender video (restored 13 Oct 2026; the WordPress page of 12 Aug 2025 was only this Wistia video)
+# Published at /budtender-video/ (the old WordPress URL) as budtender-video/index.html, so its links are root-absolute.
+# Linked from nowhere on the site and left out of the sitemap, as before; budtenders get the URL directly.
+BT_VIDEO = ("bvg1y2jd89", "BT Education Onboarding Video 2025")
+
+
+def page_budtender_video():
+    wid, wtitle = BT_VIDEO
+    body = f"""<main id="main">
+<section class="page-head" aria-labelledby="bt-h">
+  <div class="container">
+    <p class="crumbs"><a href="index.html">Home</a> / Budtender Video</p>
+    <h1 class="display" id="bt-h">Budtender Video</h1>
+  </div>
+</section>
+<section class="section">
+  <div class="container">
+    <div class="bt-video">
+      <iframe src="https://fast.wistia.net/embed/iframe/{wid}" title="{esc(wtitle)}" allow="autoplay; fullscreen" allowfullscreen class="wistia_embed" name="wistia_embed" width="720" height="1280"></iframe>
+    </div>
+  </div>
+</section>
+</main>
+"""
+    out = head(f"Budtender Video · Lowell Herb Co.{TAG}", "Lowell budtender education: the onboarding video.", "budtender-video/") + gate() + header("") + body + footer() + tail()
+    d = OUT / "budtender-video"
+    d.mkdir(exist_ok=True)
+    (d / "index.html").write_text(absolutize(out))
+
+
 # ---------------------------------------------------------------- robots.txt + sitemap.xml (served from the Netlify root)
 def seo_files(pages):
     (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}sitemap.xml\n")
@@ -702,6 +732,7 @@ if __name__ == "__main__":
     for a in ARTICLES:
         page_article(a)
     page_contact()
+    page_budtender_video()
     for slug, wp, _ in pol:
         page_policy(slug, wp, pol)
     page_gone(404, "This page isn’t here.", "The page you’re looking for has moved or no longer exists.")

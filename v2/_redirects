@@ -28,7 +28,7 @@
 /catalogue-category/*      /#pack               301
 /follow-us                 /                    301
 /budtenders                /                    301
-/budtender-video           /                    301
+# /budtender-video is a page again (13 Oct 2026): v2/budtender-video/index.html, the Wistia onboarding video.
 # /coas/ listed three NY Originals COA links, all to one Google Drive folder (owner suvi@hudsonhemp.com). Not built
 # (brief 03). If NY pack QR codes point at lowellherbco.com/coas/, replace the next line with:
 # /coas   https://drive.google.com/drive/folders/1Vthye2p8xS1FDm3X0s-NE1mBVE4_N7Zx   302
