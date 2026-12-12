@@ -1,9 +1,9 @@
 # Golden Hour v2: lowellherbco.com (no store)
 
 **Preview:** https://bdunmirelowell.github.io/lowell-design-options/v2/
-**Production (after the DNS cutover):** https://www.lowellherbco.com/, on Netlify (team "Lowell Herb Co"), publishing this `v2/` folder as the site root (`../netlify.toml`).
+**Production (after the DNS cutover):** https://lowellherbco.com/ (www redirects to it), on Netlify (team "Lowell Herb Co"), publishing this `v2/` folder as the site root (`../netlify.toml`).
 
-The static site that replaces the compromised WordPress site on lowellherbco.com, without the store. Until the cutover every page carries `noindex,nofollow` and a preview ribbon; one line in `_src/build.py` (`LIVE = False` → `True`) turns both off and adds canonical URLs on www.lowellherbco.com. Pages:
+The static site that replaces the compromised WordPress site on lowellherbco.com, without the store. Until the cutover every page carries `noindex,nofollow` and a preview ribbon; one line in `_src/build.py` (`LIVE = False` → `True`) turns both off and adds canonical URLs on lowellherbco.com. Pages:
 
 | Page | File | What it is |
 |---|---|---|
@@ -305,6 +305,6 @@ python3 v2/_src/build.py
 - `_src/policies/source-wp-2026-09-30/` holds the WordPress policy pages (raw REST JSON), left exactly as WordPress served them. To change a policy's wording, add an `(old, new)` pair to `POLICY_OVERRIDES` in `build.py` and rebuild; the build stops if `old` isn't in the page exactly once. `DISCLAIMER = False` (since 8 Oct 2026) drops the Disclaimer page and its footer link; `_redirects` sends its URLs to the Terms.
 - `_redirects` (published root) maps the old WordPress URLs; `../netlify.toml` sets the publish folder and headers.
 
-**Go-live switch:** `LIVE = True` in `build.py`, rebuild, commit, push, at step 4 of the cutover sheet: after the checks pass on the `netlify.app` address and before the DNS change. It removes `noindex` and the preview ribbon, drops "(v2 preview)" from titles, and adds `<link rel="canonical">` on www.lowellherbco.com (which also keeps the GitHub Pages copy out of search results). 404 and 410 stay `noindex`.
+**Go-live switch:** `LIVE = True` in `build.py`, rebuild, commit, push, at step 4 of the cutover sheet: after the checks pass on the `netlify.app` address and before the DNS change. It removes `noindex` and the preview ribbon, drops "(v2 preview)" from titles, and adds `<link rel="canonical">` on lowellherbco.com (which also keeps the GitHub Pages copy out of search results). 404 and 410 stay `noindex`.
 
 **Bump `VER` in `build.py` on every deploy** that changes CSS or JS. It renames the asset files, which is the only cache-bust GitHub Pages honours.

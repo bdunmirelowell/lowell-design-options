@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.lowellherbco.com/sitemap.xml
+Sitemap: https://lowellherbco.com/sitemap.xml

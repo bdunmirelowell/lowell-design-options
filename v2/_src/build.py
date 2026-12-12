@@ -19,11 +19,11 @@ from html.parser import HTMLParser
 
 VER = "v17"
 # The one go-live switch. False = preview: noindex on every page, the preview ribbon, "(v2 preview)" titles.
-# Set True at cutover sheet step 4 (after the netlify.app checks, before the DNS change), rebuild, commit, push: indexable pages with canonical URLs on www.lowellherbco.com.
+# Set True at cutover sheet step 4 (after the netlify.app checks, before the DNS change), rebuild, commit, push: indexable pages with canonical URLs on lowellherbco.com.
 LIVE = True
 SRC = pathlib.Path(__file__).resolve().parent
 OUT = SRC.parent
-SITE = "https://www.lowellherbco.com/"
+SITE = "https://lowellherbco.com/"   # the bare domain: www 301s to it, so canonicals, og:url and the sitemap must not name www
 BASE = SITE if LIVE else "https://bdunmirelowell.github.io/lowell-design-options/v2/"
 TAG = "" if LIVE else " (v2 preview)"
 DOORS_URL = "https://brya8385.github.io/find-lowell/data/doors.json"
@@ -72,7 +72,7 @@ STATES = [("CA", "California"), ("CO", "Colorado"), ("NM", "New Mexico"), ("MO",
 
 
 def head(title, desc, path, extra=""):
-    # preview: noindex. live: indexable, with a canonical URL on www.lowellherbco.com (also de-duplicates the GitHub Pages copy)
+    # preview: noindex. live: indexable, with a canonical URL on lowellherbco.com (also de-duplicates the GitHub Pages copy)
     robots = (f'<link rel="canonical" href="{SITE}{path}">' if path is not None else '<meta name="robots" content="noindex">') if LIVE \
         else '<meta name="robots" content="noindex,nofollow">'
     path = path or ""
